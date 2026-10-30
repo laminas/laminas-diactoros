@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace Laminas\Diactoros\ServerRequestFilter;
 
+use InvalidArgumentException;
 use Laminas\Diactoros\Exception\InvalidForwardedHeaderNameException;
 use Laminas\Diactoros\Exception\InvalidProxyAddressException;
 use Laminas\Diactoros\UriFactory;
 use Override;
 use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Message\UriInterface;
 
 use function array_values;
 use function assert;
@@ -17,6 +19,7 @@ use function explode;
 use function filter_var;
 use function in_array;
 use function is_string;
+use function preg_match;
 use function str_contains;
 use function strtolower;
 
@@ -75,27 +78,17 @@ final class FilterUsingXForwardedHeaders implements FilterServerRequestInterface
         $uri = $originalUri = $request->getUri();
         foreach ($this->trustedHeaders as $headerName) {
             $header = $request->getHeaderLine($headerName);
-            if ('' === $header || str_contains($header, ',')) {
-                // Reject empty headers and/or headers with multiple values
+            if ('' === $header || str_contains($header, ',') || preg_match('/[\\t ]/', $header)) {
+                // Reject empty headers, headers with multiple values, and
+                // values containing whitespace (as UriFactory does for Host)
                 continue;
             }
 
-            switch ($headerName) {
-                case self::HEADER_HOST:
-                    [$host, $port] = UriFactory::marshalHostAndPortFromHeader($header);
-                    $uri           = $uri
-                        ->withHost($host);
-                    if ($port !== null) {
-                        $uri = $uri->withPort($port);
-                    }
-                    break;
-                case self::HEADER_PORT:
-                    $uri = $uri->withPort((int) $header);
-                    break;
-                case self::HEADER_PROTO:
-                    $scheme = strtolower($header) === 'https' ? 'https' : 'http';
-                    $uri    = $uri->withScheme($scheme);
-                    break;
+            try {
+                $uri = $this->applyHeader($uri, $headerName, $header);
+            } catch (InvalidArgumentException) {
+                // Malformed host or port from the proxy; ignore the header
+                continue;
             }
         }
 
@@ -104,6 +97,33 @@ final class FilterUsingXForwardedHeaders implements FilterServerRequestInterface
         }
 
         return $request;
+    }
+
+    /** @throws InvalidArgumentException */
+    private function applyHeader(UriInterface $uri, string $headerName, string $header): UriInterface
+    {
+        switch ($headerName) {
+            case self::HEADER_HOST:
+                [$host, $port] = UriFactory::marshalHostAndPortFromHeader($header);
+                $uri           = $uri
+                    ->withHost($host);
+                if ($port !== null) {
+                    $uri = $uri->withPort($port);
+                }
+                break;
+            case self::HEADER_PORT:
+                if (! preg_match('/^\\d{1,5}$/D', $header)) {
+                    throw new InvalidArgumentException('Invalid X-Forwarded-Port value');
+                }
+                $uri = $uri->withPort((int) $header);
+                break;
+            case self::HEADER_PROTO:
+                $scheme = strtolower($header) === 'https' ? 'https' : 'http';
+                $uri    = $uri->withScheme($scheme);
+                break;
+        }
+
+        return $uri;
     }
 
     /**
