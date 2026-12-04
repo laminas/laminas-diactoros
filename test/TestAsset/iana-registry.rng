@@ -13,7 +13,7 @@
             name="text_with_references"/></element></optional>
       <optional><element name="expert"><text/></element></optional>
       <optional><element name="description"><ref name="text_with_references"/></element></optional>
-      <zeroOrMore><element name="note"><ref name="text_with_references"/></element></zeroOrMore>
+      <zeroOrMore><element name="note"><ref name="richText"/></element></zeroOrMore>
       <ref name="references"/>
       <optional><element name="hide"><empty/></element></optional>
       <zeroOrMore><element name="category"><text/></element></zeroOrMore>
@@ -52,6 +52,9 @@
     <element name="xref">
       <optional>
         <attribute name="lastupdated"><ref name="genericDate"/></attribute>
+      </optional>
+      <optional>
+        <attribute name="section"><data type="string"/></attribute>
       </optional>
       <choice>
         <group>
