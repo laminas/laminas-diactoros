@@ -294,10 +294,37 @@ class Uri implements UriInterface, Stringable
             return $this;
         }
 
+        $host = strtolower($host);
+        if (! self::isValidHost($host)) {
+            throw new Exception\InvalidArgumentException(
+                'Invalid host provided; must be a valid reg-name or IP-literal'
+            );
+        }
+
         $new       = clone $this;
-        $new->host = strtolower($host);
+        $new->host = $host;
 
         return $new;
+    }
+
+    /**
+     * Validate a host against RFC 3986 section 3.2.2 (reg-name / IP-literal),
+     * additionally allowing non-ASCII octets for IDN hosts.
+     *
+     * Rejects control characters, whitespace and the gen-delims ":/?#[]@"
+     * outside of an IP-literal so that getHost() and the string form of the
+     * URI cannot disagree, and so the value is safe for use in a Host header.
+     *
+     * @internal
+     *
+     * @psalm-pure
+     */
+    public static function isValidHost(string $host): bool
+    {
+        return 1 === preg_match(
+            '/^(?:\\[[0-9A-Za-z:._~%-]+\\]|[A-Za-z0-9\\-._~!$&\'()*+,;=%\\x80-\\xff]*)$/D',
+            $host
+        );
     }
 
     /**
@@ -450,6 +477,12 @@ class Uri implements UriInterface, Stringable
 
         if ('' !== $path && ! str_starts_with($path, '/')) {
             $path = '/' . $path;
+        }
+
+        // PSR-7: if there is no authority, a path starting with "//" MUST be
+        // reduced to a single "/" or it would be read back as an authority.
+        if ('' === $authority && str_starts_with($path, '//')) {
+            $path = '/' . ltrim($path, '/');
         }
 
         $uri .= $path;
