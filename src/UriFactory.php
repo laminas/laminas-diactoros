@@ -134,7 +134,13 @@ class UriFactory implements UriFactoryInterface
             //   and might be used in an attack where a load balancer sees a different host header
             //   than Diactoros.
             if (! preg_match('/[\\t ,]/', $host)) {
-                return self::marshalHostAndPortFromHeader($host);
+                [$parsedHost, $parsedPort] = self::marshalHostAndPortFromHeader($host);
+                if (
+                    Uri::isValidHost(strtolower($parsedHost))
+                    && ($parsedPort === null || ($parsedPort >= 1 && $parsedPort <= 65535))
+                ) {
+                    return [$parsedHost, $parsedPort];
+                }
             }
         }
 

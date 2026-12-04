@@ -256,6 +256,10 @@ trait RequestTrait
             $host .= ':' . $uri->getPort();
         }
 
+        // The URI may be any UriInterface implementation; never place an
+        // unvalidated value into the Host header.
+        HeaderSecurity::assertValid($host);
+
         $new->headerNames['host'] = 'Host';
 
         // Remove an existing host header if present, regardless of current
@@ -295,6 +299,7 @@ trait RequestTrait
     {
         $host  = $this->uri->getHost();
         $host .= $this->uri->getPort() !== null ? ':' . $this->uri->getPort() : '';
+        HeaderSecurity::assertValid($host);
         return $host;
     }
 }
