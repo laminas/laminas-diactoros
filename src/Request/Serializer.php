@@ -14,6 +14,7 @@ use Psr\Http\Message\StreamInterface;
 
 use function preg_match;
 use function sprintf;
+use function str_starts_with;
 
 /**
  * Serialize (cast to string) or deserialize (cast string to Request) messages.
@@ -130,6 +131,13 @@ final class Serializer extends AbstractSerializer
 
         if (preg_match('#^(\*|[^/])#', $requestTarget)) {
             return new Uri();
+        }
+
+        if (str_starts_with($requestTarget, '//')) {
+            // origin-form: "//foo" is a path, not a network-path reference
+            return (new Uri('http://localhost' . $requestTarget))
+                ->withScheme('')
+                ->withHost('');
         }
 
         return new Uri($requestTarget);
