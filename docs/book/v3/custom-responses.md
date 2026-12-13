@@ -103,8 +103,10 @@ the `Content-Type` header to `application/json`:
 $response = new Laminas\Diactoros\Response\JsonResponse($data);
 ```
 
-If providing an object, we recommend implementing [JsonSerializable](http://php.net/JsonSerializable)
-to ensure your object is correctly serialized.
+The data must be accepted by `json_encode()`. In particular, iterables such as generators are not
+consumed or converted to arrays automatically; convert them to an array first. If providing an
+object, we recommend implementing [JsonSerializable](http://php.net/JsonSerializable) to ensure your
+object is correctly serialized.
 
 Just like the `HtmlResponse`, the `JsonResponse` allows passing two additional arguments — a
 status code, and an array of headers — to allow you to further seed the initial state of the

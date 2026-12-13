@@ -57,7 +57,7 @@ class JsonResponse extends Response
      * - JSON_HEX_QUOT
      * - JSON_UNESCAPED_SLASHES
      *
-     * @param mixed $data Data to convert to JSON.
+     * @param mixed $data Data accepted by json_encode(); iterables such as Generator are not converted automatically.
      * @param int $status Integer status code for the response; 200 by default.
      * @param array<non-empty-string, string|string[]> $headers Array of headers to use at initialization.
      * @param int $encodingOptions JSON encoding options to use.
