@@ -36,7 +36,7 @@ class Response implements ResponseInterface
         102 => 'Processing',
         103 => 'Early Hints',
         // phpcs:ignore Generic.Files.LineLength.TooLong
-        104 => 'Upload Resumption Supported (TEMPORARY - registered 2024-11-13, extension registered 2025-09-15, expires 2026-11-13)',
+        104 => 'Upload Resumption Supported (TEMPORARY - registered 2024-11-13, extension registered 2026-12-08, expires 2027-11-13)',
         // SUCCESS CODES
         200 => 'OK',
         201 => 'Created',
