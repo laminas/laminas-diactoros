@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9f78807be388ba7e57ba042028dbf3b5",
+    "content-hash": "b3f7cdf292b8facf5024ef562a2089ec",
     "packages": [
         {
             "name": "psr/http-factory",
@@ -1018,23 +1018,23 @@
         },
         {
             "name": "boundwize/structarmed",
-            "version": "0.22.24",
+            "version": "0.23.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/boundwize/structarmed.git",
-                "reference": "2e2bc0166a56f10bf0d60d2e81204ab173a439bc"
+                "reference": "ce27ba0f9a15b2b73cc240ca9fa4447dbef7072e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/boundwize/structarmed/zipball/2e2bc0166a56f10bf0d60d2e81204ab173a439bc",
-                "reference": "2e2bc0166a56f10bf0d60d2e81204ab173a439bc",
+                "url": "https://api.github.com/repos/boundwize/structarmed/zipball/ce27ba0f9a15b2b73cc240ca9fa4447dbef7072e",
+                "reference": "ce27ba0f9a15b2b73cc240ca9fa4447dbef7072e",
                 "shasum": ""
             },
             "require": {
                 "boundwize/jsonrecast": "^1.0",
                 "composer-runtime-api": "^2.0",
-                "fidry/cpu-core-counter": "^1.4",
-                "nikic/php-parser": "^5.9",
+                "fidry/cpu-core-counter": "^1.5",
+                "nikic/php-parser": "^5.10",
                 "php": "^8.2"
             },
             "require-dev": {
@@ -1065,7 +1065,7 @@
                     "role": "Developer"
                 }
             ],
-            "description": "Configurable PHP architecture guards — define your layers and rules, then keep them enforced",
+            "description": "Ultra-fast configurable PHP architecture guards — define your layers and rules, then keep them enforced",
             "homepage": "https://github.com/boundwize/structarmed",
             "keywords": [
                 "Enforcement",
@@ -1073,18 +1073,25 @@
                 "architecture",
                 "ddd",
                 "dev",
+                "fast",
+                "fixer",
+                "high-performance",
                 "layer",
                 "mvc",
+                "patcher",
+                "performance",
+                "performant",
                 "psr1",
                 "psr12",
                 "psr15",
                 "psr4",
+                "speed",
                 "static analysis",
                 "yagni"
             ],
             "support": {
                 "issues": "https://github.com/boundwize/structarmed/issues",
-                "source": "https://github.com/boundwize/structarmed/tree/0.22.24"
+                "source": "https://github.com/boundwize/structarmed/tree/0.23.5"
             },
             "funding": [
                 {
@@ -1092,8 +1099,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-02T04:19:45+00:00",
-            "published-time": "2026-12-02T04:20:17+00:00"
+            "time": "2026-12-12T18:01:59+00:00",
+            "published-time": "2026-12-12T18:02:20+00:00"
         },
         {
             "name": "composer/pcre",
