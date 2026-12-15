@@ -8,6 +8,7 @@ use Override;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamInterface;
 
+use function preg_match;
 use function sprintf;
 
 /**
@@ -36,7 +37,7 @@ class Response implements ResponseInterface
         102 => 'Processing',
         103 => 'Early Hints',
         // phpcs:ignore Generic.Files.LineLength.TooLong
-        104 => 'Upload Resumption Supported (TEMPORARY - registered 2024-11-13, extension registered 2025-09-15, expires 2026-11-13)',
+        104 => 'Upload Resumption Supported (TEMPORARY - registered 2024-11-13, extension registered 2026-12-08, expires 2027-11-13)',
         // SUCCESS CODES
         200 => 'OK',
         201 => 'Created',
@@ -154,7 +155,7 @@ class Response implements ResponseInterface
     /**
      * Set a valid status code.
      *
-     * @throws Exception\InvalidArgumentException On an invalid status code.
+     * @throws Exception\InvalidArgumentException On an invalid status code or reason phrase.
      */
     private function setStatusCode(int $code, string $reasonPhrase = ''): void
     {
@@ -168,6 +169,12 @@ class Response implements ResponseInterface
                 self::MIN_STATUS_CODE_VALUE,
                 self::MAX_STATUS_CODE_VALUE
             ));
+        }
+
+        if (preg_match('/[^\x09\x20-\x7E\x80-\xFF]/', $reasonPhrase) !== 0) {
+            throw new Exception\InvalidArgumentException(
+                'Invalid reason phrase; must contain only horizontal tab, space, visible ASCII, or obs-text characters'
+            );
         }
 
         if ($reasonPhrase === '' && isset($this->phrases[$code])) {

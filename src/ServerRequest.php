@@ -14,6 +14,7 @@ use function array_key_exists;
 use function gettype;
 use function is_array;
 use function is_object;
+use function preg_match;
 use function sprintf;
 
 /**
@@ -67,6 +68,13 @@ class ServerRequest implements ServerRequestInterface
 
         if ($body === 'php://input') {
             $body = new Stream($body, 'r');
+        }
+
+        if (! preg_match('#^[1-9]\d*(?:\.\d)?\z#', $protocol)) {
+            throw new Exception\InvalidArgumentException(
+                'Invalid HTTP protocol version; must be a numeric major version '
+                . 'with an optional single-digit minor version'
+            );
         }
 
         $this->initialize($uri, $method, $body, $headers);
