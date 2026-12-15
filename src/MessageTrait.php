@@ -357,7 +357,7 @@ trait MessageTrait
 
         // HTTP/1 uses a "<major>.<minor>" version schema while
         // HTTP/2 and HTTP/3 use just "<major>" or "<major>.0".
-        if (! preg_match('#^(?:1\.[01]|[23](?:\.0)?)\z#', $version)) {
+        if (! preg_match('#^(1\.[01]|[23](\.0)?)$#D', $version)) {
             throw new Exception\InvalidArgumentException(sprintf(
                 'Unsupported HTTP protocol version "%s" provided',
                 $version
