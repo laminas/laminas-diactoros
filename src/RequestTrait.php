@@ -279,7 +279,7 @@ trait RequestTrait
      */
     private function setMethod(string $method): void
     {
-        if (! preg_match('/^[!#$%&\'*+.^_`\|~0-9a-z-]+$/i', $method)) {
+        if (! preg_match('/^[!#$%&\'*+.^_`\|~0-9a-z-]+$/iD', $method)) {
             throw new Exception\InvalidArgumentException(sprintf(
                 'Unsupported HTTP method "%s" provided',
                 $method
