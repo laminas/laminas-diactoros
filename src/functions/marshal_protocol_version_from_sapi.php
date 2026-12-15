@@ -18,7 +18,7 @@ function marshalProtocolVersionFromSapi(array $server): string
         return '1.1';
     }
 
-    if (! preg_match('#^(HTTP/)?(?P<version>[1-9]\d*(?:\.\d)?)$#', $server['SERVER_PROTOCOL'], $matches)) {
+    if (! preg_match('#^(HTTP/)?(?P<version>[1-9]\d*(?:\.\d)?)\z#', $server['SERVER_PROTOCOL'], $matches)) {
         throw Exception\UnrecognizedProtocolVersionException::forVersion(
             (string) $server['SERVER_PROTOCOL']
         );
