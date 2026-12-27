@@ -123,12 +123,12 @@ trait RequestTrait
         }
 
         $target = $this->uri->getPath();
-        if ($this->uri->getQuery()) {
-            $target .= '?' . $this->uri->getQuery();
+        if ('' === $target) {
+            $target = '/';
         }
 
-        if (empty($target)) {
-            $target = '/';
+        if ($this->uri->getQuery()) {
+            $target .= '?' . $this->uri->getQuery();
         }
 
         return $target;
