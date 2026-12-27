@@ -249,6 +249,18 @@ final class RequestTest extends TestCase
                 ->withMethod('GET'),
                 '/user?foo=bar',
             ],
+            'absolute-uri-query-only' => [
+                (new Request())
+                ->withUri(new Uri('https://api.example.com?foo=bar'))
+                ->withMethod('GET'),
+                '/?foo=bar',
+            ],
+            'relative-uri-query-only' => [
+                (new Request())
+                ->withUri(new Uri('?foo=bar'))
+                ->withMethod('GET'),
+                '/?foo=bar',
+            ],
         ];
     }
 
